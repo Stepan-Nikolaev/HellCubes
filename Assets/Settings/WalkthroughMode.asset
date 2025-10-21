@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42bd4a64fe1c46caa87b52366259540d, type: 3}
+  m_Name: WalkthroughMode
+  m_EditorClassIdentifier: 
+  levelConfigs:
+  - {fileID: 11400000, guid: e72a110a5a0f1a642a8aaeb612c3e541, type: 2}
+  - {fileID: 11400000, guid: 3ef6d5008a4f46f488cdd26b8094d25f, type: 2}
+  - {fileID: 11400000, guid: 4f31594af13ccdc42851a396caf3ef05, type: 2}
+  - {fileID: 11400000, guid: fcfd1ada243869442b2f6348575f1894, type: 2}
+  - {fileID: 11400000, guid: 75c40407abb51c7438f07ffddd3c5215, type: 2}
+  - {fileID: 11400000, guid: 51b86ac4a49dee144b9a8285f9e8e9b9, type: 2}
+  - {fileID: 11400000, guid: 7b6d1a43e402d1843965a7870c483d74, type: 2}
+  - {fileID: 11400000, guid: 313afeaaae03c9a42a8a81396e8bc784, type: 2}
+  - {fileID: 11400000, guid: 8463b1ee59cdcfd44907daac268251f9, type: 2}
+  - {fileID: 11400000, guid: 07fc6231a18c2ae4fa48a9b562bdb5bd, type: 2}
+  - {fileID: 11400000, guid: 655cb630af5939c45b35a887955d1de9, type: 2}
+  - {fileID: 11400000, guid: 710a0b073d8e560488f1c1cdf84308d1, type: 2}
+  - {fileID: 11400000, guid: 3e94db08a980d5246b164833da91375c, type: 2}
+  - {fileID: 11400000, guid: aa4d422a1d2b4fa41bfdf04c45a1120a, type: 2}
+  - {fileID: 11400000, guid: afdad65b530db944aad8ff450e65e231, type: 2}
+  - {fileID: 11400000, guid: a2bce8ac6a44d154ea66caf570d1f1c6, type: 2}
+  - {fileID: 11400000, guid: 9a2b9110c3934c44da874720e480e53e, type: 2}
+  - {fileID: 11400000, guid: 79fbb3885b1dd0b4ca5c6744236a2f17, type: 2}
+  - {fileID: 11400000, guid: dafb825e0e504be4d897fec56c3b0a54, type: 2}
+  - {fileID: 11400000, guid: bac32e8cea062db46a028c3161f56056, type: 2}

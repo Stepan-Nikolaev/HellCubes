@@ -1,0 +1,33 @@
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild*/
+[Ll]ogs/
+[Mm]emoryCaptures/
+UserSettings/
+*.pidb
+*.suo
+*.user
+*.userprefs
+*.csproj
+*.unityproj
+*.sln
+*.tmproj
+*.booproj
+
+# Rider / VS / VSCode
+.idea/
+.vs/
+.vscode/
+
+# Crash/Profiler
+*.stacktrace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Addressables cache
+Assets/AddressableAssetsData/*/bin/
+Assets/AddressableAssetsData/*/obj/

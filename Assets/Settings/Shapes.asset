@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19027ca84cdd4fbc994bb108c047bb04, type: 3}
+  m_Name: Shapes
+  m_EditorClassIdentifier: 
+  shapes:
+  - Id: 0
+    Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  - Id: 1
+    Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  - Id: 2
+    Mesh: {fileID: -645592108707704995, guid: f05351f1db4042245ba0ff1dff7615aa, type: 3}
+  - Id: 3
+    Mesh: {fileID: -2194042186925421486, guid: ac5cd1bb99c085341841fce6aef3e579, type: 3}
