@@ -1,5 +1,9 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+using YG;
+#endif
 
 namespace UserProgress
 {
@@ -9,71 +13,65 @@ namespace UserProgress
 
         public static void AddCompletedLevel(int completedLevel)
         {
-            var currentProgress = GetProgressData();
+            var currentProgress = GetProgressData() ?? new ProgressData
+            {
+                CompletedLevels = new List<int>(),
+                UnlockedLevels = new List<int>()
+            };
 
-            if (currentProgress != null)
-            {
-                currentProgress.CompletedLevels.Add(completedLevel);
-                currentProgress.UnlockedLevels.Add(completedLevel + 1);
-            }
-            else
-            {
-                currentProgress = new ProgressData()
-                {
-                    CompletedLevels = new List<int>() { completedLevel },
-                    UnlockedLevels = new List<int>{completedLevel + 1}
-                };
-            }
-            
+            currentProgress.CompletedLevels.Add(completedLevel);
+            currentProgress.UnlockedLevels.Add(completedLevel + 1);
+
             UpdateProgressData(currentProgress);
         }
 
         public static ProgressData GetProgressData()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            var json = YG2.saves.ProgressDataJson;
+            if (string.IsNullOrEmpty(json))
+                return null;
+            return JsonUtility.FromJson<ProgressData>(json);
+#else
             var dataStr = PlayerPrefs.GetString(UserDataKey);
-            
-            var data = JsonUtility.FromJson<ProgressData>(dataStr);
-            
-            return data;
+            return JsonUtility.FromJson<ProgressData>(dataStr);
+#endif
         }
 
         public static void UpdateProgressData(ProgressData data)
         {
-            var dataStr = JsonUtility.ToJson(data, true);
+            var json = JsonUtility.ToJson(data, true);
 
-            PlayerPrefs.SetString(UserDataKey, dataStr);
-            
+#if UNITY_WEBGL && !UNITY_EDITOR
+            YG2.saves.ProgressDataJson = json;
+            YG2.SaveProgress();
+#else
+            PlayerPrefs.SetString(UserDataKey, json);
             PlayerPrefs.Save();
+#endif
         }
 
         public static void ResetProgressData()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            YG2.saves.ProgressDataJson = "";
+            YG2.SaveProgress();
+#else
             PlayerPrefs.DeleteAll();
             PlayerPrefs.Save();
+#endif
         }
 
         public static void SetNotFirstLaunch(bool notFirstLaunch)
         {
-            var userData = GetProgressData();
-
-            if (userData != null)
+            var userData = GetProgressData() ?? new ProgressData
             {
-                userData.NotFirstLaunch = notFirstLaunch;
-            }
-            else
-            {
-                userData = new ProgressData()
-                {
-                    CompletedLevels = new List<int>(),
-                    UnlockedLevels = new List<int>{1}
-                };
-            }
+                CompletedLevels = new List<int>(),
+                UnlockedLevels = new List<int> { 1 }
+            };
 
-            
-
+            userData.NotFirstLaunch = notFirstLaunch;
             UpdateProgressData(userData);
-            
-            PlayerPrefs.Save();
         }
     }
 }

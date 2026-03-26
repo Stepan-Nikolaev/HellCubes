@@ -1,4 +1,5 @@
-﻿using Config;
+﻿using Analytics;
+using Config;
 using Session;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -46,7 +47,8 @@ public class ControllerPassingLevel : MonoBehaviour
             Reason = LevelEndReason.Win,
             LevelId = _levelSession.SelectedLevel.LevelId
         });
-        
+
+        AnalyticsService.LevelComplete(_levelSession.SelectedLevel.LevelId);
         ProgressStore.AddCompletedLevel(_levelSession.SelectedLevel.LevelId);
     }
 
@@ -56,10 +58,13 @@ public class ControllerPassingLevel : MonoBehaviour
         controlButtons.SetActive(false);
         pauseButton.SetActive(false);
         loseMenu.SetActive(true);
+
+        AnalyticsService.LevelFail(_levelSession.SelectedLevel.LevelId);
     }
 
     public void ReloadLevel()
     {
+        AnalyticsService.LevelRestart(_levelSession.SelectedLevel.LevelId);
         loseMenu.SetActive(false);
         controlButtons.SetActive(true);
         pauseButton.SetActive(true);

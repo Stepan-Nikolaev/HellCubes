@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using Analytics;
 using AttackingFigures;
 using UnityEngine;
 
@@ -83,6 +84,7 @@ namespace Onboarding
 
             if (!steps.Any(x => x.StepNumber == _state && !x.StepCompleted))
             {
+                AnalyticsService.OnboardingComplete();
                 _onboardingFinished.Invoke();
             }
             else

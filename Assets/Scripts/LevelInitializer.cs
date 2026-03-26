@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using Analytics;
 using Config;
 using Onboarding;
 using Session;
@@ -25,6 +26,8 @@ public class LevelInitializer : MonoBehaviour
         }
 
         ConfigurateLevel(config);
+
+        AnalyticsService.LevelStart(config.LevelId);
 
         if (session.NeedOnboarding)
         {
